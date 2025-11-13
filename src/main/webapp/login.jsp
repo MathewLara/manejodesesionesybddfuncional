@@ -17,7 +17,7 @@
 <body>
 
 <div class="login-container">
-    <form action ="/manejodecookies/login" method="post">
+    <form action ="/manejodesesiones/login" method="post">
         <div>
             <label for ="user">Ingrese el usuario</label>
             <input type ="text" id ="user" name="user">
