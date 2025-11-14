@@ -4,7 +4,7 @@ import java.util.Objects;
 
 /*
  * autor: Mathew Lara
- * fecha y version: 12/11/2025 version: 1.0
+ * fecha y version: 13/11/2025 version: 2.0
  * descripcion: Clase que modela un ítem del carro de compras.
  * Representa la relación entre un producto y la cantidad que lleva el usuario.
  * (Ejemplo: 2 unidades del producto "Laptop").
@@ -44,8 +44,7 @@ public class ItemCarro {
 
         ItemCarro itemCarro = (ItemCarro) o;
         // Compara los IDs de los productos y las cantidades
-        return Objects.equals(producto.getId(), itemCarro.producto.getId())
-                && Objects.equals(cantidad, itemCarro.cantidad);
+        return Objects.equals(producto.getId(), itemCarro.producto.getId());
     }
 
     /*

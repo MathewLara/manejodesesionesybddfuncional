@@ -70,11 +70,16 @@ public class LoginServlet extends HttpServlet {
                 out.println("<link rel=\"stylesheet\" type=\"text/css\" href=\"" + req.getContextPath() + "/css/estilos.css\">");
                 out.println("</head>");
                 out.println("<body>");
-                // Saludamos y mostramos el contador de la sesión
+                out.println("<div class=\"main-container\">");
+
                 out.println("<h1>Bienvenido a mi aplicacion <span class=\"username\">" + usernameOptional.get() + "</span>. Has iniciado sesión " + counter + " " + veces + "!</h1>");
-                out.println("<p><a href='" + req.getContextPath() + "/logout'>Cerrar sesión</a></p>");
-                out.println("</body>");
-                out.println("</html>");
+
+                out.println("<div class=\"btn-group\">"); // Grupo para botones
+                out.println("<a href='" + req.getContextPath() + "/logout' class='btn btn-red'>Cerrar sesión</a>");
+                out.println("<a href='"+req.getContextPath() +"/index.html' class='btn btn-gray'>Volver</a>");
+                out.println("</div>");
+
+                out.println("</div>");
             }
         } else {
             // 2b. No hay sesión: El usuario no está logueado.

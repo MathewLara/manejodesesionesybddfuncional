@@ -57,30 +57,30 @@ public class ProductoXlsServlet extends HttpServlet {
                 out.println("<link rel=\"stylesheet\" type=\"text/css\" href=\"" + req.getContextPath() + "/css/estilos.css\">");
                 out.println("</head>");
                 out.println("<body>");
+                out.println("<div class=\"main-container\">");
                 out.println("<h1>Listado de productos</h1>");
             }
 
-            // 4. Lógica de visualización (Solo si hay sesión)
             if (usernameOptional.isPresent()) {
                 if (!esXls) {
                     out.println("<h1>Hola <span class=\"username\">" + usernameOptional.get() + "</span></h1>");
-                    out.println("<p><a href=\"" + req.getContextPath() + "/productos.xls" + "\">exportar a excel</a></p>");
-                    out.println("<p><a href=\"" + req.getContextPath() + "/productojson" + "\">mostrar json</a></p>");
+                    out.println("<div class=\"btn-group\">");
+                    out.println("<a href=\"" + req.getContextPath() + "/productos.xls\" class=\"btn btn-green\">exportar a excel</a>");
+                    out.println("<a href=\"" + req.getContextPath() + "/productojson\" class=\"btn btn-orange\">mostrar json</a>");
+                    out.println("</div>");
                 }
-
                 out.println("<table>");
-                out.println("<tr>");
+                out.println("<thead><tr>");
                 out.println("<th>id</th>");
                 out.println("<th>nombre</th>");
                 out.println("<th>tipo</th>");
-                // Mostramos columnas extra si hay sesión
                 if (usernameOptional.isPresent()) {
                     out.println("<th>precio</th>");
                     out.println("<th>Opciones</th>");
                 }
-                out.println("</tr>");
+                out.println("</tr></thead>");
+                out.println("<tbody>"); // Inicio cuerpo tabla
 
-                // 5. Recorrer productos
                 productos.forEach(p -> {
                     out.println("<tr>");
                     out.println("<td>" + p.getId() + "</td>");
@@ -91,21 +91,17 @@ public class ProductoXlsServlet extends HttpServlet {
                         out.println("<td>" + p.getPrecio() + "</td>");
                     }
 
-                    // correccion error 500 ---
-                    // Imprimía solo texto, por eso no enviaba el ID y daba error 500.
-                    // Creamos un enlace HTML real <a>.
-                    // Importante: Agregamos "?id=" + p.getId() al final de la URL.
-                    // Esto permite que AgregarCarroServlet reciba el número y no falle.
-                    // Al hacer clic llevará a una página blanca (Error 404) porque "/ver-carro" no existe aún.
                     out.println("<td><a href=\"" + req.getContextPath() + "/agregar-carro?id=" + p.getId() + "\">Agregar al carro</a></td>");
 
                     out.println("</tr>");
                 });
 
+                out.println("</tbody>"); // Fin cuerpo tabla
                 out.println("</table>");
             }
 
             if (!esXls) {
+                out.println("</div>");
                 out.println("</body>");
                 out.println("</html>");
             }
