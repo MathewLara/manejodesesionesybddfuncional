@@ -18,7 +18,7 @@ import java.util.Optional;
 
 /*
  * autor: Mathew Lara
- * fecha y version: 12/11/2025 version: 4.0 (Agregar Carro)
+ * fecha y version: 13/11/2025 version: 4.0
  * descripcion: Servlet que muestra la lista de productos.
  * - Muestra enlaces para "Agregar al carro" si el usuario tiene sesión.
  * - Corrección del enlace para enviar el ID y evitar el Error 500.
