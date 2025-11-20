@@ -1,6 +1,5 @@
 package servlet;
 
-import jakarta.persistence.Id;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -11,53 +10,57 @@ import models.DetalleCarro;
 import models.ItemCarro;
 import models.Producto;
 import service.ProductoService;
-import service.ProductoServiceImplement;
+import service.ProductoServiceJdbcImplement;
 
 import java.io.IOException;
+import java.sql.Connection;
 import java.util.Optional;
 
 /*
  * autor: Mathew Lara
- * fecha y version: 12/11/2025 version: 1.0
- * descripcion: Servlet que maneja la acción de "Agregar al carro".
- * Recibe el ID de un producto, lo busca, y lo añade a la sesión del usuario.
+ * fecha y version: 19/11/2025 version: 1.0
+ * descripcion: Controlador encargado de agregar productos al carrito de compras.
+ * 1. Recibe el ID del producto.
+ * 2. Busca el producto en la BDD.
+ * 3. Lo agrega al objeto 'Carro' guardado en la Sesión del usuario.
  */
 @WebServlet("/agregar-carro")
 public class AgregarCarroServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // 1. Obtener el ID del producto desde la URL (parametro "id")
+        // 1. Obtener el ID del producto desde la URL
         Long id = Long.parseLong(req.getParameter("id"));
 
-        // 2. Buscar el producto en la "base de datos" (Servicio)
-        ProductoService service = new ProductoServiceImplement();
+        // 2. Obtener conexión y buscar el producto en la base de datos
+        Connection conn = (Connection) req.getAttribute("conn");
+        ProductoService service = new ProductoServiceJdbcImplement(conn);
         Optional<Producto> producto = service.porId(id);
 
         // 3. Si el producto existe, procedemos a agregarlo
         if (producto.isPresent()) {
-            // Creamos el ItemCarro con cantidad inicial de 1
+            // Creamos un ítem con cantidad 1
             ItemCarro item = new ItemCarro(1, producto.get());
 
-            // 4. Obtenemos la sesión del usuario
+            // Obtenemos la sesión actual
             HttpSession session = req.getSession();
             DetalleCarro detalleCarro;
 
-            // 5. Lógica del Carrito en Sesión:
-            // Verificamos si ya existe un carro en la sesión (atributo "carro").
-            if(session.getAttribute("carro") == null){
-                // Si no existe (es el primer producto), creamos un carro nuevo
+            // 4. Verificamos si ya existe un carrito en la sesión
+            if (session.getAttribute("carro") == null) {
+                // Si no existe, creamos uno nuevo
                 detalleCarro = new DetalleCarro();
-                // Guardamos el carro en la sesión para recordarlo después
                 session.setAttribute("carro", detalleCarro);
-            }else {
-                // Si ya existe, recuperamos el carro de la sesión
+            } else {
+                // Si ya existe, lo recuperamos
                 detalleCarro = (DetalleCarro) session.getAttribute("carro");
             }
-            // 6. Añadimos el ítem al carro (la lógica de sumar cantidad está dentro de esta clase)
+
+            // 5. Agregamos el ítem al carrito (la lógica de sumar cantidad está dentro de additemCarro)
             detalleCarro.additemCarro(item);
         }
-        // 7. Redirigimos a la página para ver el carro (dará 404 hasta que la crees)
-        resp.sendRedirect(req.getContextPath()+"/ver-carro");
+
+        // 6. Redirigimos al usuario a la vista del carrito
+        resp.sendRedirect(req.getContextPath() + "/ver-carro");
     }
 }
