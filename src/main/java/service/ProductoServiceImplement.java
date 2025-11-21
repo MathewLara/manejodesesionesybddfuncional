@@ -1,5 +1,6 @@
 package service;
 
+import models.Categoria;
 import models.Producto;
 
 import java.util.Arrays;
@@ -8,18 +9,17 @@ import java.util.Optional;
 
 /*
  * autor: Mathew Lara
- * fecha y version: 19/11/2025 version: 2.0
+ * fecha y version: 20/11/2025 version: 2.0
  * descripcion: Implementación "Mock" (Simulada) de ProductoService.
  * NO se conecta a la base de datos.
  * Sirve para pruebas rápidas o cuando aún no tenemos la BDD lista.
- * Trabaja con datos fijos en memoria o listas vacías.
+ * Retorna listas vacías o datos en memoria.
  */
 public class ProductoServiceImplement implements ProductoService {
 
     /*
      * Implementación de listar().
-     * En este caso devuelve una lista inmutable vacía o fija.
-     * Útil para probar la interfaz gráfica sin datos reales.
+     * En este caso devuelve una lista inmutable vacía.
      */
     @Override
     public List<Producto> listar() {
@@ -28,23 +28,36 @@ public class ProductoServiceImplement implements ProductoService {
 
     /*
      * Implementación de porId().
-     * Intenta buscar un producto en la lista simulada usando programación funcional (Streams).
-     * 1. Convierte la lista en un flujo (stream).
-     * 2. Filtra buscando aquel cuyo ID coincida.
-     * 3. Devuelve el primero que encuentre envuelto en un Optional.
+     * Intenta buscar un producto en la lista simulada usando streams.
      */
     @Override
     public Optional<Producto> porId(Long id) {
         return listar().stream().filter(p -> p.getId().equals(id)).findAny();
     }
 
+    @Override
+    public void guardar(Producto producto) {
+        // Metodo vacío: No guarda nada porque no hay base de datos conectada
+    }
+
     /*
      * Implementación de eliminar().
-     * Al ser una simulación, este metodo está vacío porque no hay base de datos
-     * real de donde borrar el registro.
+     * Metodo vacío intencionalmente para esta implementación Mock.
      */
     @Override
     public void eliminar(Long id) {
-        // Metodo vacío intencionalmente para esta implementación Mock
+        // No hace nada
+    }
+
+    // --- Métodos Mock para Categoría ---
+
+    @Override
+    public List<Categoria> listarCategoria() {
+        return List.of(); // Retorna lista vacía
+    }
+
+    @Override
+    public Optional<Categoria> porIdCategoria(Long id) {
+        return Optional.empty(); // Retorna vacío
     }
 }
